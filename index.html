@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>امتحان العملي - الصف الثاني الإعدادي</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orb orb-one"></div>
+  <div class="bg-orb orb-two"></div>
+  <div class="bg-grid"></div>
+
+  <main class="app-shell">
+    <header class="hero-card" aria-label="بيانات المدرسة والاختبار">
+      <div class="logo-ring">
+        <img src="assets/logo.png" alt="شعار مدرسة الروضة" class="school-logo" />
+      </div>
+      <div class="hero-text">
+        <p class="school-name">مدرسة الروضة الإعدادية الخاصة</p>
+        <h1>امتحان العملي لمادة تكنولوجيا المعلومات والاتصالات للصف الثاني الإعدادي</h1>
+        <p class="teacher-line">إعداد / أ. حبيبة خالد</p>
+      </div>
+    </header>
+
+    <section id="startScreen" class="glass-panel screen active" aria-labelledby="startTitle">
+      <div class="section-kicker">منصة تدريب تفاعلية</div>
+      <h2 id="startTitle">ابدأ اختبارك بثقة ✨</h2>
+      <p class="intro-text">اكتب بياناتك ثم اضغط زر البدء. سيظهر لك 6 أسئلة عشوائية من بنك الأسئلة.</p>
+
+      <form id="studentForm" class="student-form" autocomplete="off">
+        <label class="input-group" for="studentName">
+          <span>اسم الطالب</span>
+          <input id="studentName" type="text" placeholder="اكتب اسمك هنا" required />
+        </label>
+        <label class="input-group" for="studentClass">
+          <span>الفصل</span>
+          <input id="studentClass" type="text" placeholder="مثال: 2/1" required />
+        </label>
+        <p id="formError" class="error-message" role="alert"></p>
+        <button type="submit" class="primary-btn">ابدأ الاختبار</button>
+      </form>
+
+      <div class="records-tools" aria-label="أدوات نتائج الطلاب المحفوظة">
+        <p>يتم حفظ نتائج الطلاب تلقائياً على هذا المتصفح فقط، ويمكن تحميلها كملف CSV.</p>
+        <div class="records-actions">
+          <button type="button" id="downloadCsvStartBtn" class="ghost-btn">تحميل النتائج CSV</button>
+          <button type="button" id="clearRecordsBtn" class="ghost-btn danger-ghost">مسح النتائج المحفوظة</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="quizScreen" class="quiz-layout screen" aria-live="polite">
+      <aside class="status-card">
+        <div>
+          <span class="mini-label">الطالب</span>
+          <strong id="sideStudentName">---</strong>
+        </div>
+        <div>
+          <span class="mini-label">الفصل</span>
+          <strong id="sideStudentClass">---</strong>
+        </div>
+        <div class="score-pill">
+          <span id="liveScore">0</span>
+          <small>إجابات صحيحة</small>
+        </div>
+      </aside>
+
+      <div class="question-panel">
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="progressText">السؤال 1 من 6</span>
+            <span id="progressPercent">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="progressBar" class="progress-bar"></div>
+          </div>
+        </div>
+
+        <article id="questionCard" class="question-card">
+          <div class="question-number" id="questionNumber">01</div>
+          <h2 id="questionText"></h2>
+          <div id="optionsContainer" class="options-grid"></div>
+        </article>
+
+        <div class="quiz-actions">
+          <button id="nextBtn" class="secondary-btn" disabled>السؤال التالي</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="glass-panel result-screen screen" aria-labelledby="resultTitle">
+      <div class="result-badge">تم الانتهاء 🎉</div>
+      <h2 id="resultTitle">نتيجتك النهائية</h2>
+      <div class="result-grid">
+        <div class="result-stat">
+          <span>الطالب</span>
+          <strong id="resultName">---</strong>
+        </div>
+        <div class="result-stat">
+          <span>الفصل</span>
+          <strong id="resultClass">---</strong>
+        </div>
+        <div class="result-stat highlight">
+          <span>الدرجة</span>
+          <strong id="finalScore">0/6</strong>
+        </div>
+        <div class="result-stat highlight">
+          <span>النسبة المئوية</span>
+          <strong id="finalPercent">0%</strong>
+        </div>
+      </div>
+
+      <p id="motivationalMessage" class="motivational-message"></p>
+
+      <div class="answer-summary">
+        <div class="summary-box correct-box">
+          <span>الإجابات الصحيحة</span>
+          <strong id="correctCount">0</strong>
+        </div>
+        <div class="summary-box wrong-box">
+          <span>الإجابات الخاطئة</span>
+          <strong id="wrongCount">0</strong>
+        </div>
+      </div>
+
+      <div id="reviewList" class="review-list"></div>
+
+      <div class="result-actions">
+        <button id="downloadCsvResultBtn" class="secondary-btn" type="button">تحميل النتائج CSV</button>
+        <button id="restartBtn" class="primary-btn restart-btn" type="button">إعادة الاختبار</button>
+      </div>
+    </section>
+
+    <div id="loadingState" class="loading-state screen active">
+      <div class="loader"></div>
+      <p>جاري تحميل بنك الأسئلة...</p>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
